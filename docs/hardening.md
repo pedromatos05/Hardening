@@ -27,6 +27,9 @@ make servers          # cria o Zabbix e o Wazuh (pede confirmação)
 O `make up` recria as máquinas do zero, **sem hardening**. Por isso, a seguir a um
 `make up` é sempre preciso um `make harden`. É também a forma de repetir a demonstração.
 
+Se fechares a janela, o WSL desliga tudo. Ao reabrir, repete `make up` e `make harden`; os
+servidores do Terraform voltam sozinhos.
+
 ## O que estava mal e o que mudou
 
 | Problema (antes) | Risco | Solução (depois) | Ficheiro |

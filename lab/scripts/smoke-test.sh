@@ -68,7 +68,8 @@ fi
 
 echo "Waiting for OSPF to converge (up to 60s)..."
 for _ in $(seq 1 30); do
-    ospf_full r3 3 2>/dev/null && has_ospf_route r1 10.20.20.0/24 && break
+    ospf_full r3 3 2>/dev/null && has_ospf_route r1 10.20.20.0/24 \
+        && on client1 ping -c 1 -W 1 10.20.20.80 >/dev/null 2>&1 && dns_answers && break
     sleep 2
 done
 

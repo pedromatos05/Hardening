@@ -26,6 +26,9 @@ topology:
   kinds:
     linux:
       image: ainoc/netnode:0.1
+      # Do not restart nodes by themselves after WSL shuts down: they would come
+      # back without links and without hardening. "make up" recreates them.
+      restart-policy: "no"
       env:
         # Lab-only values, not real secrets.
         SNMP_COMMUNITY: ainoc-ro
