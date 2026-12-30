@@ -1,0 +1,23 @@
+# Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -Pn -sS -p- -oA depois/cliente-tcp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4
+Nmap scan report for 10.10.0.1
+Host is up (0.0000030s latency).
+All 65535 scanned ports on 10.10.0.1 are in ignored states.
+Not shown: 65535 closed tcp ports (reset)
+MAC Address: AA:C1:AB:88:38:0E (Unknown)
+
+Nmap scan report for 10.255.0.2
+Host is up (0.0000090s latency).
+All 65535 scanned ports on 10.255.0.2 are in ignored states.
+Not shown: 65535 closed tcp ports (reset)
+
+Nmap scan report for 10.255.0.3
+Host is up (0.0000070s latency).
+All 65535 scanned ports on 10.255.0.3 are in ignored states.
+Not shown: 65535 closed tcp ports (reset)
+
+Nmap scan report for 10.255.0.4
+Host is up (0.000010s latency).
+All 65535 scanned ports on 10.255.0.4 are in ignored states.
+Not shown: 65535 closed tcp ports (reset)
+
+# Nmap done at Wed Dec 30 19:17:08 2026 -- 4 IP addresses (4 hosts up) scanned in 3.70 seconds

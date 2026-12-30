@@ -1,0 +1,10 @@
+# Nmap 7.93 scan initiated Wed Dec 30 18:54:00 2026 as: nmap -n -Pn -sU -p 161 -oA scans/antes/cliente-udp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4
+Host: 10.10.0.1 ()	Status: Up
+Host: 10.10.0.1 ()	Ports: 161/open/udp//snmp///
+Host: 10.255.0.2 ()	Status: Up
+Host: 10.255.0.2 ()	Ports: 161/open/udp//snmp///
+Host: 10.255.0.3 ()	Status: Up
+Host: 10.255.0.3 ()	Ports: 161/open/udp//snmp///
+Host: 10.255.0.4 ()	Status: Up
+Host: 10.255.0.4 ()	Ports: 161/open/udp//snmp///
+# Nmap done at Wed Dec 30 18:54:00 2026 -- 4 IP addresses (4 hosts up) scanned in 0.45 seconds

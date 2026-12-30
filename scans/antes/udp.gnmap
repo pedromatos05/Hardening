@@ -1,0 +1,18 @@
+# Nmap 7.93 scan initiated Wed Dec 30 18:50:48 2026 as: nmap -n -sU -sV -p 53,161,514 -oA scans/antes/udp 172.20.30.11-14,21,31,32,41
+Host: 172.20.30.11 ()	Status: Up
+Host: 172.20.30.11 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.12 ()	Status: Up
+Host: 172.20.30.12 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.13 ()	Status: Up
+Host: 172.20.30.13 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.14 ()	Status: Up
+Host: 172.20.30.14 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.21 ()	Status: Up
+Host: 172.20.30.21 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.31 ()	Status: Up
+Host: 172.20.30.31 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.32 ()	Status: Up
+Host: 172.20.30.32 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+Host: 172.20.30.41 ()	Status: Up
+Host: 172.20.30.41 ()	Ports: 53/closed/udp//domain///, 161/open/udp//snmp//net-snmp; net-snmp SNMPv3 server/, 514/closed/udp//syslog///
+# Nmap done at Wed Dec 30 18:50:54 2026 -- 8 IP addresses (8 hosts up) scanned in 5.79 seconds

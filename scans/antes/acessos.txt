@@ -1,0 +1,11 @@
+Acessos fracos (depois do hardening devem dar NÃO)
+SIM  SSH com a password conhecida, de client1 para r1
+SIM  SSH com a password conhecida, na rede de gestão
+SIM  client1 chega à porta SSH do r1
+SIM  Conta "só leitura" netops pode alterar um router
+SIM  SNMP v2c com a community conhecida
+SIM  Site entregue sem encriptação (HTTP)
+SIM  Site também acessível pela rede de gestão
+
+Acessos corretos (depois do hardening deve dar SIM)
+NÃO Site por HTTPS

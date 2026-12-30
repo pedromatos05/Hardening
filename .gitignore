@@ -7,6 +7,12 @@ lab/clab-*/
 .env.*
 !.env.example
 
+# Ansible keys and passwords, Terraform state (contains passwords)
+ansible/segredos/
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+
 # Python
 __pycache__/
 *.py[cod]

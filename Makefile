@@ -5,10 +5,10 @@ CLAB   ?= sudo containerlab
 DOCKER ?= docker
 
 .DEFAULT_GOAL := help
-.PHONY: help image up down inspect smoke
+.PHONY: help image up down inspect smoke harden smoke-hardened servers servers-down
 
 help: ## List targets
-	@grep -E '^[a-zA-Z_%-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_%-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
 image: ## Build the network node image
 	$(DOCKER) build -t $(IMAGE) lab/images/netnode
@@ -24,6 +24,18 @@ inspect: ## Show nodes, state and management IPs
 
 smoke: ## Run the lab health checks
 	bash lab/scripts/smoke-test.sh
+
+harden: ## Harden every node with Ansible (run after make up)
+	cd ansible && LC_ALL=C.UTF-8 ansible-playbook hardening.yml
+
+smoke-hardened: ## Run the health checks after make harden
+	HARDENED=1 bash lab/scripts/smoke-test.sh
+
+servers: ## Create the Zabbix and Wazuh servers with Terraform (lab must be up)
+	cd terraform && terraform init -input=false && terraform apply
+
+servers-down: ## Remove the servers created by Terraform
+	cd terraform && terraform destroy
 
 cli-%: ## Router CLI (vtysh) on a node, e.g. make cli-r1
 	$(DOCKER) exec -it clab-ainoc-$* vtysh

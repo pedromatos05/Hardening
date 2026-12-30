@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.93 scan initiated Wed Dec 30 18:50:48 2026 as: nmap -n -sU -sV -p 53,161,514 -oA scans/antes/udp 172.20.30.11-14,21,31,32,41 -->
+<nmaprun scanner="nmap" args="nmap -n -sU -sV -p 53,161,514 -oA scans/antes/udp 172.20.30.11-14,21,31,32,41" start="1798656648" startstr="Wed Dec 30 18:50:48 2026" version="7.93" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="3" services="53,161,514"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.12" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.13" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0D" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.14" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0E" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.21" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:15" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.31" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:1F" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.32" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:20" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.41" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:29" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.11" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0B" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.11" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0B" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="105" rttvar="2281" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.12" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="164" rttvar="2304" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.13" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0D" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="98" rttvar="2268" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.14" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0E" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="110" rttvar="2285" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.21" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:15" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="171" rttvar="2407" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.31" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:1F" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="82" rttvar="2243" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.32" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:20" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="92" rttvar="2265" to="100000"/>
+</host>
+<host starttime="1798656648" endtime="1798656654"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.41" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:29" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service></port>
+<port protocol="udp" portid="514"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="syslog" method="table" conf="3"/></port>
+</ports>
+<times srtt="77" rttvar="2235" to="100000"/>
+</host>
+<runstats><finished time="1798656654" timestr="Wed Dec 30 18:50:54 2026" summary="Nmap done at Wed Dec 30 18:50:54 2026; 8 IP addresses (8 hosts up) scanned in 5.79 seconds" elapsed="5.79" exit="success"/><hosts up="8" down="0" total="8"/>
+</runstats>
+</nmaprun>

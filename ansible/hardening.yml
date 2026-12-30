@@ -1,0 +1,59 @@
+# Hardening do laboratório. Correr na raiz do repositório:  make harden
+# Pode correr-se várias vezes: só muda o que ainda não estiver certo.
+
+- name: 1. Criar chaves e passwords (ficam só neste PC, fora do git)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Pasta dos segredos
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/segredos"
+        state: directory
+        mode: "0700"
+
+    - name: Par de chaves SSH da conta netops
+      ansible.builtin.command:
+        cmd: ssh-keygen -q -t ed25519 -N "" -C netops-lab -f {{ playbook_dir }}/segredos/netops
+        creates: "{{ playbook_dir }}/segredos/netops"
+
+- name: 2. Proteger todas as máquinas
+  hosts: all
+  gather_facts: false
+  vars:
+    segredos: "{{ playbook_dir }}/segredos"
+    snmp_user: monitor
+    # O lookup cria a password na primeira vez e reutiliza-a nas seguintes.
+    snmp_auth: "{{ lookup('ansible.builtin.password', segredos + '/snmp_auth', length=20, chars=['ascii_letters', 'digits']) }}"
+    snmp_priv: "{{ lookup('ansible.builtin.password', segredos + '/snmp_priv', length=20, chars=['ascii_letters', 'digits']) }}"
+  tasks:
+    - name: SSH
+      ansible.builtin.import_tasks: tasks/ssh.yml
+    - name: SNMP
+      ansible.builtin.import_tasks: tasks/snmp.yml
+    - name: Kernel
+      ansible.builtin.import_tasks: tasks/kernel.yml
+  handlers:
+    - name: Reiniciar sshd
+      ansible.builtin.shell: |
+        kill "$(cat /run/sshd.pid)"; sleep 1
+        /usr/sbin/sshd
+      changed_when: true
+    - name: Reiniciar snmpd
+      ansible.builtin.shell: |
+        kill "$(cat /var/run/snmpd.pid)"; sleep 1
+        snmpd -Lsd -p /var/run/snmpd.pid
+      changed_when: true
+
+- name: 3. Passar o site para HTTPS
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: HTTPS
+      ansible.builtin.import_tasks: tasks/https.yml
+  handlers:
+    - name: Trocar o servidor web
+      ansible.builtin.shell: |
+        pkill -x busybox-extras; pkill -x nginx; sleep 1
+        nginx
+      changed_when: true

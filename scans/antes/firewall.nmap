@@ -1,0 +1,15 @@
+# Nmap 7.93 scan initiated Wed Dec 30 18:50:48 2026 as: nmap -n -Pn -sS -p- -oA scans/antes/firewall 10.20.10.53 10.20.20.80
+Nmap scan report for 10.20.10.53
+Host is up (0.00018s latency).
+Not shown: 65534 filtered tcp ports (no-response)
+PORT   STATE SERVICE
+53/tcp open  domain
+
+Nmap scan report for 10.20.20.80
+Host is up (0.00013s latency).
+Not shown: 65533 filtered tcp ports (no-response)
+PORT    STATE  SERVICE
+80/tcp  open   http
+443/tcp closed https
+
+# Nmap done at Wed Dec 30 18:53:13 2026 -- 2 IP addresses (2 hosts up) scanned in 145.11 seconds

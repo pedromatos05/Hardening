@@ -1,0 +1,8 @@
+# Antes: SNMP v2c, em que a "password" (community) viaja sem encriptação.
+# Depois: SNMPv3 com autenticação (SHA-256) e encriptação (AES).
+- name: Configuração do SNMPv3
+  ansible.builtin.template:
+    src: snmpd.conf.j2
+    dest: /etc/snmp/snmpd.conf
+    mode: "0600"
+  notify: Reiniciar snmpd

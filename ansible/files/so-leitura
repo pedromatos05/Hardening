@@ -1,0 +1,25 @@
+#!/bin/sh
+# Shell da conta netops: só deixa consultar o router, nunca alterá-lo.
+# (A shell original era o vtysh completo, que aceita "configure terminal".)
+correr() {
+    case "$1" in
+        *[!A-Za-z0-9\ ./:_-]*) echo "Caracteres não permitidos." >&2; return 1 ;;
+        "show "*)              /usr/bin/vtysh -c "$1" ;;
+        *)                     echo "Só são permitidos comandos 'show'." >&2; return 1 ;;
+    esac
+}
+
+# ssh netops@r1 'show version'
+if [ "${1:-}" = "-c" ]; then
+    correr "$2"
+    exit
+fi
+
+# Sessão interativa
+while printf '%s> ' "$(hostname)" && read -r linha; do
+    case "$linha" in
+        exit|quit) exit 0 ;;
+        "") ;;
+        *) correr "$linha" ;;
+    esac
+done

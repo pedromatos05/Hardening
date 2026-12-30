@@ -1,0 +1,49 @@
+# Antes: password conhecida, aceite em todas as interfaces.
+# Depois: só com chave, só na rede de gestão e só para consultar.
+- name: Pasta .ssh da conta netops
+  ansible.builtin.file:
+    path: /home/netops/.ssh
+    state: directory
+    owner: netops
+    group: netops
+    mode: "0700"
+
+- name: Autorizar a chave pública
+  ansible.builtin.copy:
+    src: "{{ segredos }}/netops.pub"
+    dest: /home/netops/.ssh/authorized_keys
+    owner: netops
+    group: netops
+    mode: "0600"
+
+- name: Instalar a shell que só aceita comandos "show"
+  ansible.builtin.copy:
+    src: files/so-leitura
+    dest: /usr/local/bin/so-leitura
+    mode: "0755"
+
+- name: Dar essa shell à conta netops
+  # No Alpine, o módulo "user" não muda a shell de uma conta que já existe.
+  ansible.builtin.replace:
+    path: /etc/passwd
+    regexp: '^(netops:.*:)[^:\n]+$'
+    replace: '\1/usr/local/bin/so-leitura'
+
+- name: Anular a password da conta netops
+  ansible.builtin.user:
+    name: netops
+    password: "*"
+
+- name: Aviso mostrado antes do login
+  ansible.builtin.copy:
+    content: "Acesso reservado. As ligacoes sao registadas.\n"
+    dest: /etc/ssh/banner
+    mode: "0644"
+
+- name: Configuração do sshd (testada antes de ser gravada)
+  ansible.builtin.template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config
+    mode: "0600"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reiniciar sshd

@@ -1,0 +1,23 @@
+# Máquinas do laboratório. O Ansible liga-se com "docker exec" (como se
+# estivéssemos na consola), por isso mudar o SSH nunca nos deixa de fora.
+all:
+  vars:
+    ansible_connection: community.docker.docker
+    ansible_host: "clab-ainoc-{{ inventory_hostname }}"
+  children:
+    routers:
+      hosts:
+        r1: { mgmt_ip: 172.20.30.11 }
+        r2: { mgmt_ip: 172.20.30.12 }
+        r3: { mgmt_ip: 172.20.30.13 }
+    rede:
+      hosts:
+        fw1: { mgmt_ip: 172.20.30.14 }   # as regras nftables são do Miguel: não lhes mexemos
+        sw1: { mgmt_ip: 172.20.30.21 }
+    servidores:
+      hosts:
+        dns1: { mgmt_ip: 172.20.30.31 }
+        web1: { mgmt_ip: 172.20.30.32, web_ip: 10.20.20.80 }
+    clientes:
+      hosts:
+        client1: { mgmt_ip: 172.20.30.41 }

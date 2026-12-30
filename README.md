@@ -76,6 +76,11 @@ make down      # tear it all down
 Why Containerlab with FRRouting rather than GNS3 with Cisco IOSv:
 [ADR 0001](docs/adr/0001-lab-platform.md).
 
+## Hardening (group work)
+
+nmap scans before and after, Ansible hardening and Terraform monitoring servers:
+[docs/hardening.md](docs/hardening.md) (in Portuguese).
+
 ## Repository layout
 
 ```

@@ -1,0 +1,20 @@
+# Gerido pelo Ansible: editar ansible/templates/nginx.conf.j2
+user nginx;
+worker_processes 1;
+events { worker_connections 128; }
+http {
+    server_tokens off;
+    server {
+        listen {{ web_ip }}:80;
+        return 301 https://$host$request_uri;
+    }
+    server {
+        listen {{ web_ip }}:443 ssl;
+        ssl_certificate     /etc/nginx/web1.crt;
+        ssl_certificate_key /etc/nginx/web1.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        add_header X-Content-Type-Options nosniff;
+        add_header X-Frame-Options DENY;
+        root /srv/www;
+    }
+}

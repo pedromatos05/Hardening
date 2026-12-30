@@ -1,0 +1,18 @@
+# Nmap 7.93 scan initiated Wed Dec 30 18:50:48 2026 as: nmap -n -sS -sV -p- -oA scans/antes/tcp 172.20.30.11-14,21,31,32,41
+Host: 172.20.30.11 ()	Status: Up
+Host: 172.20.30.11 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+Host: 172.20.30.12 ()	Status: Up
+Host: 172.20.30.12 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+Host: 172.20.30.13 ()	Status: Up
+Host: 172.20.30.13 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+Host: 172.20.30.14 ()	Status: Up
+Host: 172.20.30.14 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+Host: 172.20.30.21 ()	Status: Up
+Host: 172.20.30.21 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+Host: 172.20.30.31 ()	Status: Up
+Host: 172.20.30.31 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+Host: 172.20.30.32 ()	Status: Up
+Host: 172.20.30.32 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/, 80/open/tcp//http///	Ignored State: closed (65533)
+Host: 172.20.30.41 ()	Status: Up
+Host: 172.20.30.41 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.0 (protocol 2.0)/	Ignored State: closed (65534)
+# Nmap done at Wed Dec 30 18:52:22 2026 -- 8 IP addresses (8 hosts up) scanned in 93.63 seconds

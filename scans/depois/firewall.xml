@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -Pn -sS -p- -oA depois/firewall 10.20.10.53 10.20.20.80 -->
+<nmaprun scanner="nmap" args="nmap -n -Pn -sS -p- -oA depois/firewall 10.20.10.53 10.20.20.80" start="1798658225" startstr="Wed Dec 30 19:17:05 2026" version="7.93" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1798658225" endtime="1798658368"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.20.10.53" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65534">
+<extrareasons reason="no-response" count="65534" proto="tcp" ports="1-52,54-65535"/>
+</extraports>
+<port protocol="tcp" portid="53"><state state="open" reason="syn-ack" reason_ttl="61"/><service name="domain" method="table" conf="3"/></port>
+</ports>
+<times srtt="270" rttvar="112" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658368"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.20.20.80" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65533">
+<extrareasons reason="no-response" count="65533" proto="tcp" ports="1-79,81-442,444-65535"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="61"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="61"/><service name="https" method="table" conf="3"/></port>
+</ports>
+<times srtt="102" rttvar="66" to="100000"/>
+</host>
+<runstats><finished time="1798658368" timestr="Wed Dec 30 19:19:28 2026" summary="Nmap done at Wed Dec 30 19:19:28 2026; 2 IP addresses (2 hosts up) scanned in 143.84 seconds" elapsed="143.84" exit="success"/><hosts up="2" down="0" total="2"/>
+</runstats>
+</nmaprun>

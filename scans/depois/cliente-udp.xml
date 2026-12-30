@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -Pn -sU -p 161 -oA depois/cliente-udp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4 -->
+<nmaprun scanner="nmap" args="nmap -n -Pn -sU -p 161 -oA depois/cliente-udp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4" start="1798658225" startstr="Wed Dec 30 19:17:05 2026" version="7.93" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="1" services="161"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.10.0.1" addrtype="ipv4"/>
+<address addr="AA:C1:AB:88:38:0E" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1798658225" endtime="1798658225"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.10.0.1" addrtype="ipv4"/>
+<address addr="AA:C1:AB:88:38:0E" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="161"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="snmp" method="table" conf="3"/></port>
+</ports>
+<times srtt="95" rttvar="3814" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658225"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.255.0.2" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="161"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="snmp" method="table" conf="3"/></port>
+</ports>
+<times srtt="50" rttvar="5000" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658225"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.255.0.3" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="161"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="snmp" method="table" conf="3"/></port>
+</ports>
+<times srtt="200" rttvar="5000" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658225"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.255.0.4" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="161"><state state="closed" reason="port-unreach" reason_ttl="62"/><service name="snmp" method="table" conf="3"/></port>
+</ports>
+<times srtt="232" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1798658225" timestr="Wed Dec 30 19:17:05 2026" summary="Nmap done at Wed Dec 30 19:17:05 2026; 4 IP addresses (4 hosts up) scanned in 0.34 seconds" elapsed="0.34" exit="success"/><hosts up="4" down="0" total="4"/>
+</runstats>
+</nmaprun>

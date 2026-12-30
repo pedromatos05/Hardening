@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Health checks for the running lab. Run from the repo root:  make smoke
+# After ansible/hardening.yml:  make smoke-hardened  (sets HARDENED=1)
 # Exit code 0 means every check passed.
 set -uo pipefail
 
@@ -42,6 +43,23 @@ ssh_netops() {         # netops logs in to r2 and lands in vtysh
         netops@172.20.30.12 'show version' | grep -q FRRouting
 }
 
+# After hardening: key-only SSH, SNMPv3 and HTTPS.
+KEYS="ansible/segredos"
+ssh_key() {            # run from the lab host, which is on the management network
+    ssh -i "$KEYS/netops" -o BatchMode=yes -o StrictHostKeyChecking=no \
+        -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 \
+        netops@172.20.30.12 'show version' | grep -q FRRouting
+}
+netops_can_configure() {   # must fail after hardening: netops may only run "show"
+    echo 'configure terminal' | ssh -T -i "$KEYS/netops" -o BatchMode=yes \
+        -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+        netops@172.20.30.12 | grep -q '(config)#'
+}
+snmp_v3() {
+    on r1 snmpget -v3 -l authPriv -u monitor -a SHA-256 -A "$(cat "$KEYS/snmp_auth")" \
+        -x AES -X "$(cat "$KEYS/snmp_priv")" -Oqv 172.20.30.12 1.3.6.1.2.1.1.5.0 | grep -q r2
+}
+
 # --- run ---------------------------------------------------------------------
 if ! docker inspect "$LAB-r1" >/dev/null 2>&1; then
     echo "Lab is not running (no container $LAB-r1). Start it with: make up" >&2
@@ -50,7 +68,7 @@ fi
 
 echo "Waiting for OSPF to converge (up to 60s)..."
 for _ in $(seq 1 30); do
-    ospf_full r3 3 2>/dev/null && break
+    ospf_full r3 3 2>/dev/null && has_ospf_route r1 10.20.20.0/24 && break
     sleep 2
 done
 
@@ -68,8 +86,18 @@ check "HTTP GET http://10.20.20.80/"              on client1 curl -sf -m 3 http:
 check "fw1 blocks tcp/22 to web1"                 port_blocked 10.20.20.80 22
 
 echo "Management plane"
-check "SNMP: r1 reads sysName from r2"            snmp_sysname
-check "SSH: netops@r2 runs 'show version'"        ssh_netops
+if [ -n "${HARDENED:-}" ]; then
+    check "SNMPv3: r1 reads sysName from r2"      snmp_v3
+    check "SSH with key: netops@r2 runs 'show version'" ssh_key
+    check "HTTPS GET https://10.20.20.80/"        on client1 curl -skf -m 3 https://10.20.20.80/
+    not() { ! "$@"; }
+    check "SNMP v2c is refused"                   not snmp_sysname
+    check "SSH password login is refused"         not ssh_netops
+    check "netops cannot change the router"       not netops_can_configure
+else
+    check "SNMP: r1 reads sysName from r2"        snmp_sysname
+    check "SSH: netops@r2 runs 'show version'"    ssh_netops
+fi
 
 echo
 echo "$pass passed, $fail failed"

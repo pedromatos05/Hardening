@@ -6,7 +6,8 @@
 #   SNMP    net-snmp agent, read-only community, restricted to the mgmt network
 #   syslog  busybox syslogd; forwards to the collector when SYSLOG_SERVER is set
 #   tools   nftables (fw1), iproute2/bridge (sw1 VLANs), dnsmasq (dns1),
-#           busybox httpd (web1), dig/curl/nc/tcpdump/sshpass for troubleshooting
+#           busybox httpd (web1), nginx/openssl (HTTPS on web1, only
+#           started by ansible/hardening.yml), dig/curl/nc/tcpdump/sshpass for troubleshooting
 ARG FRR_VERSION=10.6.2
 FROM quay.io/frrouting/frr:${FRR_VERSION}
 
@@ -15,7 +16,7 @@ RUN apk add --no-cache \
         openssh-server openssh-keygen openssh-client-default sshpass \
         net-snmp net-snmp-tools \
         nftables iproute2 \
-        dnsmasq busybox-extras \
+        dnsmasq busybox-extras nginx openssl \
         bind-tools curl netcat-openbsd tcpdump \
     && test -x /usr/lib/frr/docker-start \
     && test -x /usr/bin/vtysh

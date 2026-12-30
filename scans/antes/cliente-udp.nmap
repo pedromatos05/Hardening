@@ -1,0 +1,27 @@
+# Nmap 7.93 scan initiated Wed Dec 30 18:54:00 2026 as: nmap -n -Pn -sU -p 161 -oA scans/antes/cliente-udp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4
+Nmap scan report for 10.10.0.1
+Host is up (0.00010s latency).
+
+PORT    STATE SERVICE
+161/udp open  snmp
+MAC Address: AA:C1:AB:BC:A1:35 (Unknown)
+
+Nmap scan report for 10.255.0.2
+Host is up (0.00046s latency).
+
+PORT    STATE SERVICE
+161/udp open  snmp
+
+Nmap scan report for 10.255.0.3
+Host is up (0.00031s latency).
+
+PORT    STATE SERVICE
+161/udp open  snmp
+
+Nmap scan report for 10.255.0.4
+Host is up (0.00022s latency).
+
+PORT    STATE SERVICE
+161/udp open  snmp
+
+# Nmap done at Wed Dec 30 18:54:00 2026 -- 4 IP addresses (4 hosts up) scanned in 0.45 seconds

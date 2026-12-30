@@ -1,0 +1,22 @@
+# Antes: site em HTTP simples, visível também na rede de gestão.
+# Depois: HTTPS; a porta 80 só reencaminha para a 443, que a firewall já permitia.
+- name: Certificado autoassinado, válido por 1 ano
+  ansible.builtin.command:
+    cmd: >-
+      openssl req -x509 -newkey rsa:2048 -nodes -days 365
+      -subj /CN=web1.lab.local -addext subjectAltName=DNS:web1.lab.local,IP:{{ web_ip }}
+      -keyout /etc/nginx/web1.key -out /etc/nginx/web1.crt
+    creates: /etc/nginx/web1.crt
+
+- name: Só o root lê a chave privada
+  ansible.builtin.file:
+    path: /etc/nginx/web1.key
+    mode: "0600"
+
+- name: Configuração do nginx
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    mode: "0644"
+    validate: nginx -t -c %s
+  notify: Trocar o servidor web

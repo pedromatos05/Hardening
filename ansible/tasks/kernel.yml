@@ -1,0 +1,10 @@
+# Um router não deve aceitar nem enviar "redirects" ICMP, que permitem desviar
+# tráfego, nem pacotes que escolham o próprio caminho (source routing).
+- name: Desligar redirects e source routing em todas as interfaces
+  ansible.builtin.shell: |
+    for f in /proc/sys/net/ipv4/conf/*/{{ item }}; do
+      if [ "$(cat "$f")" != 0 ]; then echo 0 > "$f"; echo mudou; fi
+    done
+  loop: [accept_redirects, secure_redirects, send_redirects, accept_source_route]
+  register: kernel
+  changed_when: "'mudou' in kernel.stdout"

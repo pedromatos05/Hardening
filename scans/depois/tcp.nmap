@@ -1,0 +1,59 @@
+# Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -sS -sV -p- -oA depois/tcp 172.20.30.11-14,21,31,32,41
+Nmap scan report for 172.20.30.11
+Host is up (0.0000040s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:0B (Unknown)
+
+Nmap scan report for 172.20.30.12
+Host is up (0.0000070s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:0C (Unknown)
+
+Nmap scan report for 172.20.30.13
+Host is up (0.000015s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:0D (Unknown)
+
+Nmap scan report for 172.20.30.14
+Host is up (0.0000040s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:0E (Unknown)
+
+Nmap scan report for 172.20.30.21
+Host is up (0.0000040s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:15 (Unknown)
+
+Nmap scan report for 172.20.30.31
+Host is up (0.0000040s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:1F (Unknown)
+
+Nmap scan report for 172.20.30.32
+Host is up (0.0000050s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:20 (Unknown)
+
+Nmap scan report for 172.20.30.41
+Host is up (0.0000040s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0 (protocol 2.0)
+MAC Address: 02:42:AC:14:1E:29 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec 30 19:17:11 2026 -- 8 IP addresses (8 hosts up) scanned in 6.75 seconds

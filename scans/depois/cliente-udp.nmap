@@ -1,0 +1,27 @@
+# Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -Pn -sU -p 161 -oA depois/cliente-udp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4
+Nmap scan report for 10.10.0.1
+Host is up (0.000095s latency).
+
+PORT    STATE  SERVICE
+161/udp closed snmp
+MAC Address: AA:C1:AB:88:38:0E (Unknown)
+
+Nmap scan report for 10.255.0.2
+Host is up (0.000050s latency).
+
+PORT    STATE  SERVICE
+161/udp closed snmp
+
+Nmap scan report for 10.255.0.3
+Host is up (0.00020s latency).
+
+PORT    STATE  SERVICE
+161/udp closed snmp
+
+Nmap scan report for 10.255.0.4
+Host is up (0.00023s latency).
+
+PORT    STATE  SERVICE
+161/udp closed snmp
+
+# Nmap done at Wed Dec 30 19:17:05 2026 -- 4 IP addresses (4 hosts up) scanned in 0.34 seconds

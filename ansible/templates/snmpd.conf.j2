@@ -1,0 +1,6 @@
+# Gerido pelo Ansible: editar ansible/templates/snmpd.conf.j2
+agentAddress udp:{{ mgmt_ip }}:161
+createUser {{ snmp_user }} SHA-256 "{{ snmp_auth }}" AES "{{ snmp_priv }}"
+rouser {{ snmp_user }} authpriv
+sysLocation ai-noc-lab
+sysContact noc@lab.invalid

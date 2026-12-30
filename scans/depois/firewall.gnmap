@@ -1,0 +1,6 @@
+# Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -Pn -sS -p- -oA depois/firewall 10.20.10.53 10.20.20.80
+Host: 10.20.10.53 ()	Status: Up
+Host: 10.20.10.53 ()	Ports: 53/open/tcp//domain///	Ignored State: filtered (65534)
+Host: 10.20.20.80 ()	Status: Up
+Host: 10.20.20.80 ()	Ports: 80/open/tcp//http///, 443/open/tcp//https///	Ignored State: filtered (65533)
+# Nmap done at Wed Dec 30 19:19:28 2026 -- 2 IP addresses (2 hosts up) scanned in 143.84 seconds

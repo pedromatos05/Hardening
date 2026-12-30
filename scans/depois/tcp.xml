@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -sS -sV -p- -oA depois/tcp 172.20.30.11-14,21,31,32,41 -->
+<nmaprun scanner="nmap" args="nmap -n -sS -sV -p- -oA depois/tcp 172.20.30.11-14,21,31,32,41" start="1798658225" startstr="Wed Dec 30 19:17:05 2026" version="7.93" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.12" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.13" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0D" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.14" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0E" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.21" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:15" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.31" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:1F" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.32" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:20" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.41" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:29" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.11" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0B" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1798658225" endtime="1798658228"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.11" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0B" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658228"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.12" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="7" rttvar="5" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658228"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.13" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0D" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="15" rttvar="15" to="100000"/>
+</host>
+<host starttime="1798658225" endtime="1798658228"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.14" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:0E" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798658228" endtime="1798658231"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.21" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:15" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798658228" endtime="1798658231"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.31" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:1F" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798658228" endtime="1798658231"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.32" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:20" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="5" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798658228" endtime="1798658231"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.20.30.41" addrtype="ipv4"/>
+<address addr="02:42:AC:14:1E:29" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65534">
+<extrareasons reason="reset" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.0" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.0</cpe></service></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<runstats><finished time="1798658231" timestr="Wed Dec 30 19:17:11 2026" summary="Nmap done at Wed Dec 30 19:17:11 2026; 8 IP addresses (8 hosts up) scanned in 6.75 seconds" elapsed="6.75" exit="success"/><hosts up="8" down="0" total="8"/>
+</runstats>
+</nmaprun>

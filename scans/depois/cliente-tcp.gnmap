@@ -1,0 +1,10 @@
+# Nmap 7.93 scan initiated Wed Dec 30 19:17:05 2026 as: nmap -n -Pn -sS -p- -oA depois/cliente-tcp 10.10.0.1 10.255.0.2 10.255.0.3 10.255.0.4
+Host: 10.10.0.1 ()	Status: Up
+Host: 10.10.0.1 ()	Ports: 	Ignored State: closed (65535)
+Host: 10.255.0.2 ()	Status: Up
+Host: 10.255.0.2 ()	Ports: 	Ignored State: closed (65535)
+Host: 10.255.0.3 ()	Status: Up
+Host: 10.255.0.3 ()	Ports: 	Ignored State: closed (65535)
+Host: 10.255.0.4 ()	Status: Up
+Host: 10.255.0.4 ()	Ports: 	Ignored State: closed (65535)
+# Nmap done at Wed Dec 30 19:17:08 2026 -- 4 IP addresses (4 hosts up) scanned in 3.70 seconds
